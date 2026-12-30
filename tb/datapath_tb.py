@@ -52,5 +52,28 @@ async def test_first_program(dut):
     for i in range(4):
         actual = await read_register(dut, i)
         assert actual == expected[i], f"r{i} = {actual}, expected {expected[i]}"
+@cocotb.test()
+async def test_logic_ops(dut):
+    cocotb.start_soon(Clock(dut.clk, 20, unit="ns").start())
+    await reset(dut)
+    program = [
+      0b01_0_00_110, #ADDI r0,6
+      0b01_0_01_011, #ADDI r1,3
+      0b00_01_00_01, #SUB r0,r1
+      0b00_11_01_00, #XOR r1,r0
+    ]
 
+
+    expected = [
+            3,
+            0,
+            0,
+            0,
+    ]
+
+    await run_program(dut, program)
+
+    for i in range(4):
+        actual = await read_register(dut, i)
+        assert actual == expected[i], f"r{i} = {actual}, expected {expected[i]}"
 
