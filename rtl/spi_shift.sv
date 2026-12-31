@@ -48,7 +48,9 @@ module spi_shift (
                 end
             end
 
-            if (cs_n_rise) counter <= 3'd0;
+            if (cs_n_rise) begin 
+                counter <= 3'd0;
+            end
         end
     end
 
