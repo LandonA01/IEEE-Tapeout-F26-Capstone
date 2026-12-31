@@ -12,6 +12,13 @@ module instr_mem #(
 
 logic [DATA_WIDTH-1:0] mem [INSTR_CNT-1:0];
 
+always_ff @(posedge clk) begin
+	if (write_en)
+		mem[write_addr] <= write_data;
+end
 
+assign instr = mem[pc];
+
+endmodule
 
 
