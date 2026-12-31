@@ -24,28 +24,31 @@ module spi_shift (
 
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            rx_byte <= '0;
+            rx_byte <= 8'0;
             rx_valid <= 1'b0;
-            tx_reg <= '0;
-            counter <= '0;
+            tx_reg <= 8'0;
+            counter <= 3'0; //for bit counting
         end else begin
+            //default behaviorr for rx_valid
             rx_valid <= 1'b0;
 
-            if (sclk_rise && !cs_n_sync) begin
+            if (sclk_rise && !cs_n_sync) begin //sample mosi on the rise 
                 rx_byte <= {rx_byte[6:0], mosi_sync};
-                if (counter == 3'd7) rx_valid <= 1'b1;
-                counter <= counter + 1;
+                if (counter == 3'd7) begin 
+                    rx_valid <= 1'b1;
+                end 
+                counter <= counter + 3'd1;
             end
 
             if ((sclk_fall && !cs_n_sync) || cs_n_fall) begin
-                if (counter == '0) begin
+                if (counter == 3'd0) begin
                     tx_reg <=  tx_byte;
                 end else begin
                     tx_reg <= {tx_reg[6:0], 1'b0};
                 end
             end
 
-            if (cs_n_rise) counter <= '0;
+            if (cs_n_rise) counter <= 3'd0;
         end
     end
 
