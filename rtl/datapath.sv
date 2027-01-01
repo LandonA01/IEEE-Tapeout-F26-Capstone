@@ -8,14 +8,15 @@ module datapath #(parameter DATA_WIDTH = 8,
     input logic [DATA_WIDTH-1:0] instr,
     input logic [$clog2(REG_COUNT)-1:0] read_index,
     output logic [$clog2(INSTR_CNT)-1:0] pc,
-    output logic [DATA_WIDTH-1:0] read_data
+    output logic [DATA_WIDTH-1:0] read_data,
+    output logic take_branch
 );
 
 
 //pc
 
 logic [1:0] branch_target;
-logic take_branch;
+
 
 pc #(.INSTR_CNT(INSTR_CNT)) pc_1
 (

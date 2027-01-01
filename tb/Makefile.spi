@@ -1,0 +1,9 @@
+SIM ?= icarus
+TOPLEVEL_LANG = verilog
+
+VERILOG_SOURCES = $(wildcard $(CURDIR)/../rtl/spi_*.sv)
+COCOTB_TOPLEVEL = spi_slave
+COCOTB_TEST_MODULES = spi_slave_tb
+SIM_BUILD = sim_build/spi
+
+include $(shell cocotb-config --makefiles)/Makefile.sim
