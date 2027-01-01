@@ -4,5 +4,6 @@ TOPLEVEL_LANG = verilog
 VERILOG_SOURCES = $(wildcard $(CURDIR)/../rtl/*.sv)
 COCOTB_TOPLEVEL = datapath
 COCOTB_TEST_MODULES = datapath_tb
+SIM_BUILD = sim_build/datapath
 
 include $(shell cocotb-config --makefiles)/Makefile.sim

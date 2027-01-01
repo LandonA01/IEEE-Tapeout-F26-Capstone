@@ -1,0 +1,9 @@
+SIM ?= icarus
+TOPLEVEL_LANG = verilog
+
+VERILOG_SOURCES = $(wildcard $(CURDIR)/../rtl/*.sv)
+COCOTB_TOPLEVEL = cpu_top
+COCOTB_TEST_MODULES = cpu_top_tb
+SIM_BUILD = sim_build/top
+
+include $(shell cocotb-config --makefiles)/Makefile.sim
