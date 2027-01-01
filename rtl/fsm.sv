@@ -27,7 +27,7 @@ module fsm (
                 end
 
                 EXECUTE: begin
-                   if((pc == 2'd3) && (take_branch == 2'd0))
+					if((pc == 2'd3) && (take_branch == 1'd0))
 			state <= DONE;
 		   else 
 			state <= EXECUTE;
@@ -45,6 +45,7 @@ module fsm (
 
                 default:
 		       	state <= LOAD;
+				index <= 2'd0;
             endcase
         end
     end
