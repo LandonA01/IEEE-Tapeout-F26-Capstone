@@ -33,7 +33,8 @@ module spi_shift (
 
             if (sclk_rise && !cs_n_sync) begin
                 rx_byte <= {rx_byte[6:0], mosi_sync};
-                if (counter == 3'd7) rx_valid <= 1'b1;
+                if (counter == 3'd7)
+		       	rx_valid <= 1'b1;
                 counter <= counter + 1;
             end
 
